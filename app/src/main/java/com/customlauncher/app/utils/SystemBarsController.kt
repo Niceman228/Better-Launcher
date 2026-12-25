@@ -3,14 +3,18 @@ package com.customlauncher.app.utils
 import android.app.Activity
 import android.os.Build
 import android.view.View
+import android.view.Window
 import android.view.WindowManager
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 
 object SystemBarsController {
-    fun applyHiddenMode(activity: Activity, hiddenMode: Boolean) {
-        val window = activity.window
+    fun applyHiddenMode(activity: Activity, hiddenMode: Boolean) =
+        applyHiddenMode(activity.window, hiddenMode)
+
+    /** Dialogs have their own window, which controls the status bar while it is focused. */
+    fun applyHiddenMode(window: Window, hiddenMode: Boolean) {
         val decorView = window.decorView
         val controller = WindowCompat.getInsetsController(window, decorView)
         controller.systemBarsBehavior =
