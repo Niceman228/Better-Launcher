@@ -196,6 +196,7 @@ class AppDrawerBottomSheet : BottomSheetDialogFragment() {
             }
 
             activity?.let { SystemBarsController.applyHiddenMode(it, currentHiddenState) }
+            SystemBarsController.applyHiddenMode(window, currentHiddenState)
         }
         
         // Apply transparent background to bottom sheet container
@@ -521,6 +522,7 @@ class AppDrawerBottomSheet : BottomSheetDialogFragment() {
         viewLifecycleOwner.lifecycleScope.launch {
             HiddenModeStateManager.isHiddenMode.collectLatest { isHidden ->
                 Log.d(TAG, "Hidden mode state changed: $isHidden")
+                dialog?.window?.let { SystemBarsController.applyHiddenMode(it, isHidden) }
                 
                 // При изменении скрытого режима в режиме кнопочных телефонов 
                 // переходим на первую страницу, чтобы избежать пустых страниц
